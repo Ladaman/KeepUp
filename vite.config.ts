@@ -3,6 +3,10 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  // Project site: https://ladaman.github.io/KeepUp/
+  // Without this, built assets are requested from https://ladaman.github.io/assets/…
+  // which 404s and GitHub Pages answers with HTML.
+  base: "/KeepUp/",
   plugins: [
     react(),
     VitePWA({
@@ -14,14 +18,14 @@ export default defineConfig({
         "apple-touch-icon-180x180.png",
       ],
       manifest: {
-        id: "/",
+        id: "/KeepUp/",
         name: "KeepUp",
         short_name: "KeepUp",
         description:
           "Tasks, projects and reminders for yourself. Works offline, data stays on your device.",
         lang: "en",
-        start_url: "/",
-        scope: "/",
+        start_url: "/KeepUp/",
+        scope: "/KeepUp/",
         display: "standalone",
         orientation: "portrait",
         theme_color: "#f4f5f8",

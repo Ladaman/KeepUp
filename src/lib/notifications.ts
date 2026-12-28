@@ -19,7 +19,7 @@ export async function requestNotificationPermission(): Promise<NotificationState
  */
 export async function showNotification(title: string, options: NotificationOptions = {}): Promise<boolean> {
   if (notificationState() !== 'granted') return false;
-  const fullOptions: NotificationOptions = { icon: '/pwa-192x192.png', ...options };
+  const fullOptions: NotificationOptions = { icon: `${import.meta.env.BASE_URL}pwa-192x192.png`, ...options };
   try {
     const registration = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : undefined;
     if (registration?.active) {
