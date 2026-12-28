@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>KeepUp</title>
+    <meta
+      name="description"
+      content="Tasks, projects and reminders for yourself. Works offline, data stays on your device."
+    />
+    <meta name="theme-color" content="#f4f5f8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="KeepUp" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/pwa-64x64.png" sizes="64x64" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <script>
+      // Apply the saved theme and language before first paint to avoid a flash.
+      (function () {
+        var theme = "system";
+        var lang = /^ka\b/i.test(navigator.language || "") ? "ka" : "en";
+        try {
+          var raw = localStorage.getItem("keepup:data");
+          var saved = raw ? JSON.parse(raw).settings || {} : {};
+          theme = saved.theme || "system";
+          if (saved.language === "ka" || saved.language === "en")
+            lang = saved.language;
+        } catch (e) {}
+        document.documentElement.lang = lang;
+        if (theme === "system") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === "dark" ? "#0f1014" : "#f4f5f8";
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-dDzN4ESc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DDqMHRSu.css">
+  <link rel="manifest" href="/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+    <noscript>KeepUp needs JavaScript to run.</noscript>
+  </body>
+</html>
